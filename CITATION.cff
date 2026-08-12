@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated article."
+title: "Liver-fat spatial MRI study code"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Guilin
+version: 0.1.0
+date-released: 2026-08-12
+license: MIT
+repository-code: "https://github.com/kirtu1213/liver-fat-spatial-mri"
+preferred-citation:
+  type: article
+  title: "Whole-liver MRI reveals burden-dependent redistribution of hepatic fat"
+  authors:
+    - family-names: Zhang
+      given-names: Guilin
+    - family-names: Guo
+      given-names: Yusheng
+    - family-names: Yin
+      given-names: Yangyang
+    - family-names: Li
+      given-names: Jing
+    - family-names: Yang
+      given-names: Yanjie
+    - family-names: Fu
+      given-names: Xiaona
+    - family-names: Ren
+      given-names: Yi
+    - family-names: Lou
+      given-names: Jie
+    - family-names: Li
+      given-names: Yi
+    - family-names: Liu
+      given-names: Weiwei
+    - family-names: Gong
+      given-names: Bingxin
+    - family-names: Wang
+      given-names: Zhefeng
+    - family-names: Liu
+      given-names: Chanyuan
+    - family-names: Pan
+      given-names: Feng
+    - family-names: Kan
+      given-names: Xuefeng
+    - family-names: Zhang
+      given-names: Jinxiang
+    - family-names: Yang
+      given-names: Lian

@@ -1,0 +1,111 @@
+{
+  "clinical_associations": {
+    "covariates": [
+      "age_at_imaging",
+      "sex",
+      "bmi",
+      "smoking_status",
+      "alcohol_frequency",
+      "assessment_centre"
+    ],
+    "ties": "efron",
+    "rcs_knot_percentiles": [0.05, 0.35, 0.65, 0.95],
+    "rcs_reference": "median",
+    "standardized_risk_horizon_years": 5,
+    "standardized_risk_bootstrap": 1000
+  },
+  "overlap_weighting": {
+    "covariates": [
+      "three_d_mean_ff",
+      "age_at_imaging",
+      "sex",
+      "bmi",
+      "smoking_status",
+      "alcohol_frequency",
+      "assessment_centre"
+    ],
+    "high_ff_fraction_in_propensity_model": false,
+    "bootstrap": 500
+  },
+  "t2d_prediction": {
+    "folds": 5,
+    "seed": 20260622,
+    "penalty": "l2",
+    "solver": "liblinear",
+    "C": 1.0,
+    "max_iter": 1000,
+    "bootstrap": 500,
+    "horizon_years": 5,
+    "clinical_base_numeric": [
+      "age_at_assessment",
+      "bmi",
+      "scan_year",
+      "pc1-pc10"
+    ],
+    "clinical_base_categorical": [
+      "sex",
+      "smoking_status",
+      "alcohol_frequency",
+      "assessment_centre",
+      "ideal_batch"
+    ],
+    "combined_mri_features": [
+      "three_d_mean_ff",
+      "high_ff_fraction",
+      "ff_variability",
+      "segmental_gradient"
+    ]
+  },
+  "omics": {
+    "base_covariates": [
+      "age",
+      "sex",
+      "pc1-pc10",
+      "assessment_centre",
+      "blood_to_imaging_interval",
+      "fasting_duration",
+      "sample_time",
+      "sample_collection_duration"
+    ],
+    "nmr_additional_covariates": [
+      "processing_batch_group",
+      "plate_swap_flag_when_variable"
+    ],
+    "olink_additional_covariates": [
+      "grouped_sample_run_plate"
+    ],
+    "multiple_testing": "Benjamini-Hochberg within phenotype and platform"
+  },
+  "gwas": {
+    "maf_min": 0.01,
+    "info_min": 0.8,
+    "tested_genes_magma": 18164,
+    "magma_bonferroni_p": 2.75e-6,
+    "covariates": [
+      "age",
+      "age_squared",
+      "sex",
+      "age_by_sex",
+      "age_squared_by_sex",
+      "assessment_centre",
+      "genotyping_batch",
+      "whole_body_scan_batch",
+      "ideal_batch",
+      "standardized_liver_valid_voxel_fraction",
+      "standardized_erosion_retention_fraction",
+      "pc1-pc20"
+    ]
+  },
+  "repeat_imaging": {
+    "primary_adiposity_measures": [
+      "project_derived_trunk_vat",
+      "project_derived_trunk_sat"
+    ],
+    "ct1_model": "HC3 linear model",
+    "ct1_primary_covariates": [
+      "change_three_d_mean_ff",
+      "baseline_ct1",
+      "scan_interval"
+    ]
+  }
+}

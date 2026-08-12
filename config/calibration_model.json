@@ -1,0 +1,42 @@
+{
+  "model_id": "fixed_cubic_spline_whole_liver_ff",
+  "primary_model": "spline",
+  "predictor": "raw_two_point_dixon_ff_percent",
+  "outcome": "pdff_2d_ideal",
+  "outcome_definition": "arithmetic mean PDFF after two-voxel mask erosion and voxel QC",
+  "fit_set": "high_quality_anatomically_matched_examinations",
+  "clip_calibrated_values": false,
+  "spline": {
+    "implementation": "numpy_scipy_fallback",
+    "n_knots": 4,
+    "degree": 3,
+    "include_bias": false,
+    "intercept": 5.514361294793355,
+    "coef": [
+      -4.632658327539592,
+      7.16106572605643,
+      32.57776675630336,
+      46.59468780280267,
+      -22.26416335033366
+    ],
+    "knots": [
+      2.067040565008624,
+      2.067040565008624,
+      2.067040565008624,
+      2.067040565008624,
+      33.74688789905089,
+      65.42673523309315,
+      97.10658256713542,
+      97.10658256713542,
+      97.10658256713542,
+      97.10658256713542
+    ],
+    "voxel_application": {
+      "method": "dense_np_interp_of_fitted_spline_curve",
+      "grid_min": 0.0,
+      "grid_max": 100.0,
+      "grid_step": 0.001
+    }
+  },
+  "three_d_erosion_rule": "6-connected binary erosion, 2 voxel iterations"
+}
