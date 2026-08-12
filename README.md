@@ -42,4 +42,5 @@ No participant-level data or identifiers are included.
 ## Citation
 
 Please cite the associated article and the archived software release. Citation
-metadata are provided in `CITATION.cff`.
+metadata are provided in `CITATION.cff`. The archived `v0.1.0` release is
+available at [Zenodo](https://doi.org/10.5281/zenodo.21902736).
