@@ -11,4 +11,4 @@ The study used or interfaced with the following independently licensed tools:
 
 Users must obtain these tools and any pretrained weights from their official
 sources and comply with the corresponding licences. Project-trained weights are
-not part of this code release candidate.
+not part of this public code release.

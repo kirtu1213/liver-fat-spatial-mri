@@ -35,8 +35,26 @@ def main() -> None:
         whole_liver_volume_ml=sum(segment_volumes.values()),
         residual_models=models,
     )
-    print(json.dumps({"two_d_mean_pdff": ideal.mean_pdff, "spatial_metrics": result},
-                     indent=2, sort_keys=True))
+    phenotype_record = {
+        "regional_ideal_pdff": {
+            "two_d_mean_pdff_percent": ideal.mean_pdff,
+        },
+        "whole_liver_dixon": {
+            "fat_burden": {
+                "three_d_mean_ff_percent": result["three_d_mean_ff_percent"],
+            },
+            "high_fat_parenchymal_extent": {
+                "high_ff_fraction_percent": result["high_ff_fraction_percent"],
+            },
+            "intrahepatic_variability": {
+                "ff_variability_pp": result["ff_variability_pp"],
+            },
+            "regional_distribution": {
+                "segmental_gradient_pp": result["segmental_gradient_pp"],
+            },
+        },
+    }
+    print(json.dumps(phenotype_record, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

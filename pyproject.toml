@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "liver-fat-spatial-mri"
-version = "0.1.0"
-description = "Whole-liver fat spatial MRI phenotype and analysis code"
+version = "0.1.1"
+description = "Scalable regional IDEAL and whole-liver Dixon MRI phenotyping"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.24",

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -80,6 +82,52 @@ class CalibrationTests(unittest.TestCase):
         data = json.loads((ROOT / "config" / "calibration_model.json").read_text(encoding="utf-8"))
         self.assertIn("arithmetic mean PDFF", data["outcome_definition"])
         self.assertIn("two-voxel", data["outcome_definition"])
+
+
+class IntegratedWorkflowExampleTests(unittest.TestCase):
+    def test_example_reports_regional_reference_and_four_whole_liver_domains(self) -> None:
+        environment = os.environ.copy()
+        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        completed = subprocess.run(
+            [sys.executable, str(ROOT / "examples" / "run_synthetic.py")],
+            cwd=ROOT,
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        result = json.loads(completed.stdout)
+
+        self.assertEqual(
+            set(result),
+            {"regional_ideal_pdff", "whole_liver_dixon"},
+        )
+        self.assertEqual(
+            set(result["whole_liver_dixon"]),
+            {
+                "fat_burden",
+                "high_fat_parenchymal_extent",
+                "intrahepatic_variability",
+                "regional_distribution",
+            },
+        )
+        self.assertEqual(result["regional_ideal_pdff"]["two_d_mean_pdff_percent"], 10.0)
+        self.assertEqual(
+            set(result["whole_liver_dixon"]["fat_burden"]),
+            {"three_d_mean_ff_percent"},
+        )
+        self.assertEqual(
+            set(result["whole_liver_dixon"]["high_fat_parenchymal_extent"]),
+            {"high_ff_fraction_percent"},
+        )
+        self.assertEqual(
+            set(result["whole_liver_dixon"]["intrahepatic_variability"]),
+            {"ff_variability_pp"},
+        )
+        self.assertEqual(
+            set(result["whole_liver_dixon"]["regional_distribution"]),
+            {"segmental_gradient_pp"},
+        )
 
 
 if __name__ == "__main__":

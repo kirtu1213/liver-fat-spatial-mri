@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated article."
-title: "Liver-fat spatial MRI study code"
+title: "Scalable regional IDEAL and whole-liver Dixon MRI phenotyping"
 type: software
 authors:
   - family-names: Zhang
     given-names: Guilin
-version: 0.1.0
-date-released: 2026-08-12
+version: 0.1.1
+date-released: 2026-08-15
 license: MIT
 repository-code: "https://github.com/kirtu1213/liver-fat-spatial-mri"
-doi: "10.5281/zenodo.21902736"
+doi: "10.5281/zenodo.21938012"
 preferred-citation:
   type: article
-  title: "Whole-liver MRI reveals burden-dependent redistribution of hepatic fat"
+  title: "Whole-liver MRI reveals burden-dependent spatial redistribution of hepatic fat"
   authors:
     - family-names: Zhang
       given-names: Guilin
